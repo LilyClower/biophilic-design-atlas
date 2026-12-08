@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Methods · Biophilic Design Atlas</title>
+<link rel="stylesheet" href="assets/site.css">
+<style>.m{max-width:760px;margin:0 auto;padding:28px 28px 60px}.m h1{font-size:32px;margin:0 0 8px}.m h2{font-size:21px;margin:30px 0 6px;border-top:1px solid var(--line);padding-top:20px}
+.m p,.m li{max-width:70ch}.cite{background:var(--soft);padding:12px 16px;font-size:15px}</style><link rel="stylesheet" href="assets/jbd.css">
+</head><body>
+<main class="m">
+<h1>Methods</h1>
+<p>How the records were gathered, what the categories mean, and what the data can and cannot show. <span id="snap"></span></p>
+
+<h2>What is included</h2>
+<ul>
+<li><strong>Academic papers</strong>: scholarly literature on biophilic design (mostly journal articles), retrieved from scholarly databases, screened for relevance and summarised in English cards. Each card is written in our own words and links to the original publication.</li>
+<li><strong>Industry projects</strong>: built, renovated or proposed projects described in public sources, found through web search of design media, followed by AI-assisted screening and a targeted search for African projects. Each project links to the articles that describe it.</li>
+</ul>
+
+<h2>How records are placed</h2>
+<p>Academic papers are placed where the study or design takes place when the paper states it, and otherwise by the first author's affiliation; the database marks these as "placed by author affiliation". Industry projects are placed by project location, to city level where known.</p>
+<p>For industry projects, the year is the year a project was first reported, not the year it was built.</p>
+
+<h2>Categories</h2>
+<p><strong>Field</strong> groups records into broad areas (buildings and interiors, landscape and public space, and others), each with finer sectors. <strong>Scale</strong> runs from interior and building to district and campus, and city. Design-pattern tags from the project's taxonomy (three dimensions: human-centred, nature-centred and design-centred) will be added after full-text coding, together with the outcomes each study measures and the type of study.</p>
+
+<h2>Limitations</h2>
+<ul>
+<li>Sources lean towards English-language media and journals, so countries such as the United States, the United Kingdom and Singapore appear more often than their share of practice.</li>
+<li>African records come mainly from a targeted search, so counts there reflect search effort as well as practice.</li>
+<li>Details were extracted and summarised with the help of AI, so errors are possible. Every record links to its source so it can be checked.</li>
+<li>The database is a growing sample, not a complete census of biophilic design worldwide.</li>
+</ul>
+
+<h2>Download</h2>
+<p>Every filtered result can be downloaded from the <a href="explore.html">database</a> as CSV, and academic records as RIS for reference managers. To download everything, open the database with no filters and choose "Download CSV".</p>
+
+<h2>How to cite</h2>
+<p class="cite">Biophilic Design Atlas (<span class="yr"></span>). A database of biophilic design research and practice. Version <span class="ver"></span>. [Website address to be added]</p>
+</main>
+<footer class="foot">Database designed and built by [name]. Data snapshot <span class="ver"></span>.</footer>
+<script src="assets/data.js"></script><script src="assets/nav.js"></script>
+<script>const b=SITE_DATA.built;document.querySelectorAll(".ver").forEach(e=>e.textContent=b);document.querySelectorAll(".yr").forEach(e=>e.textContent=b.slice(0,4));
+document.getElementById("snap").textContent="Current snapshot: "+b+", "+SITE_DATA.records.length+" records.";</script>
+</body></html>

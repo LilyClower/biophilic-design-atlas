@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Record · Biophilic Design Atlas</title>
+<link rel="stylesheet" href="assets/site.css">
+<style>
+.rec{max-width:860px;margin:0 auto;padding:24px 28px 60px}
+.back{font-size:14px;color:var(--muted)}
+.rec h1{font-size:clamp(24px,3vw,32px);margin:6px 0 4px;line-height:1.2;font-weight:600}
+.sub{color:var(--muted);margin:0 0 4px}
+.rec .card-title{font-weight:600;margin-top:18px}
+.rec .summary{font-size:17px;max-width:72ch;margin:6px 0 0}
+dl.facts{display:grid;grid-template-columns:160px 1fr;gap:6px 18px;margin:22px 0;padding:16px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);font-size:15px}
+dl.facts dt{color:var(--muted)} dl.facts dd{margin:0}
+.links a{display:block;margin:4px 0}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}
+.cite{background:var(--soft);padding:10px 14px;font-size:14px;margin-top:8px}
+.cite[hidden]{display:none}
+.rel h2{font-size:19px;margin:30px 0 6px}
+.rel .it{border-bottom:1px solid var(--line);padding:9px 0;font-size:14px}
+.rel .it a{font-size:15px;font-weight:600;text-decoration:none}
+.rel .more{font-size:14px;margin-top:6px;display:inline-block}
+.none{padding:40px 0;color:var(--muted)}
+@media (max-width:600px){dl.facts{grid-template-columns:1fr}dl.facts dt{margin-top:6px}}
+</style><link rel="stylesheet" href="assets/jbd.css">
+</head><body>
+<main class="rec" id="rec"></main>
+<script src="assets/data.js"></script><script src="assets/nav.js"></script>
+<script>
+(function(){
+const D=SITE_DATA,R=D.records,L=D.labels,el=document.getElementById("rec");
+const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const id=new URLSearchParams(location.search).get("id")||new URLSearchParams(location.hash.slice(1)).get("id");
+const r=R.find(x=>x.id===id);
+if(!r){el.innerHTML='<p class="none">This record was not found. <a href="explore.html">Back to the database</a></p>';return}
+document.title=r.title+" · Biophilic Design Atlas";
+const cn=r.countries.map(c=>L.country[c]||c).join(", "),place=r.src==="academic"&&r.city?r.city:[r.city,cn].filter(Boolean).join(", ");
+const fact=(k,v)=>v?`<dt>${k}</dt><dd>${v}</dd>`:"";
+const isA=r.src==="academic";
+const facts=[
+  fact("Source type",isA?"Academic paper":"Industry project"),
+  isA?fact("Authors",esc(r.author)):fact("Original name",r.title_orig&&r.title_orig!==r.title?esc(r.title_orig):""),
+  isA?fact("Journal",r.journal?"<em>"+esc(r.journal)+"</em>":""):fact("Status",esc({built:"Built",renovation:"Renovation",concept:"Concept / proposal"}[r.case_type]||r.case_type)),
+  fact(isA?"Published":"First reported",r.year||"Not stated"),
+  fact("Place",esc(place)+(r.location_basis==="affiliation"?' <span class="tag">placed by author affiliation</span>':"")),
+  fact("Field",esc(L.domain[r.domain])+" › "+esc(L.sector[r.sector])),
+  fact("Scale",r.scale?esc(L.scale[r.scale]):""),
+  fact("Design patterns",r.tags.length?r.tags.map(t=>`<span class="tag">${esc(t)}</span>`).join(""):""),
+  fact(isA?"Read the paper":"Sources",`<div class="links">${r.links.map(l=>`<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)}${l.year?" ("+esc(l.year)+")":""} ↗</a>`).join("")||"None recorded"}</div>`)
+].join("");
+// citation of this record (for papers, the paper itself; for projects, the source article plus the atlas)
+const cite=isA?`${r.author||"Unknown author"} (${r.year||"n.d."}). ${r.title}. ${r.journal||""}. ${(r.links[0]||{}).url||""}`
+  :`${r.title}${place?", "+place:""}${r.year?" (first reported "+r.year+")":""}. ${(r.links[0]||{}).label||""} ${(r.links[0]||{}).url||""}. Via Biophilic Design Atlas, snapshot ${D.built}.`;
+// related: same country first, then same sector; both sources so research and practice meet
+const score=x=>(x.countries.some(c=>r.countries.includes(c))?2:0)+(x.sector===r.sector?1:0)+(x.src!==r.src?0.5:0);
+const rel=R.filter(x=>x.id!==r.id&&score(x)>=1).sort((a,b)=>score(b)-score(a)||(b.year||0)-(a.year||0)).slice(0,8);
+const c0=r.countries[0];
+el.innerHTML=`<a class="back" href="javascript:history.length>1?history.back():location.href='explore.html'">← Back</a>
+ <div style="margin-top:14px"><span class="src ${r.src}">${isA?"Academic":"Industry"}</span></div>
+ <h1>${esc(r.title)}</h1><p class="sub">${esc([place,r.year].filter(Boolean).join(" · "))}</p>
+ ${r.card_title?`<div class="card-title">${esc(r.card_title)}</div>`:""}${r.summary?`<p class="summary">${esc(r.summary)}</p>`:""}
+ <dl class="facts">${facts}</dl>
+ <div class="actions"><button class="btn" id="cb">Cite this record</button><button class="btn" id="cp" hidden>Copy citation</button></div>
+ <div class="cite" id="ct" hidden>${esc(cite.replace(/\s+/g," ").replace(/\. \./g,"."))}</div>
+ ${rel.length?`<section class="rel"><h2>Related records</h2>${rel.map(x=>`<div class="it"><span class="src ${x.src}">${x.src}</span><br><a href="record.html?id=${encodeURIComponent(x.id)}">${esc(x.title)}</a><br>${esc([x.city,x.countries.map(c=>L.country[c]||c).join(", "),x.year,L.sector[x.sector]].filter(Boolean).join(" · "))}</div>`).join("")}
+ ${c0?`<a class="more" href="explore.html#ctry=${c0}">All records for ${esc(L.country[c0]||c0)} →</a>`:""}</section>`:""}`;
+document.getElementById("cb").onclick=()=>{document.getElementById("ct").hidden=false;document.getElementById("cp").hidden=false};
+document.getElementById("cp").onclick=e=>{navigator.clipboard&&navigator.clipboard.writeText(document.getElementById("ct").textContent);e.target.textContent="Copied"};
+})();
+</script></body></html>

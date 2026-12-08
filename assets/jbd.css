@@ -1,0 +1,129 @@
+/* JBD theme: follows reference/brand/JBD官网艺术设计说明.md.
+   White pages, one family of deep forest greens, one humanist sans (freight-sans-pro),
+   capitals only for navigation, buttons and small labels, no shadows, no rounded cards, no gradients.
+   Loaded last on every page, so it only overrides; delete this file's <link> to get the old look back. */
+:root{
+  --jbd-header:#253120;          /* top band */
+  --jbd-band:#295635;            /* green bands (footer) */
+  --jbd-h1:#283621; --jbd-h2:#243824; --jbd-h3:#273F22;
+  --jbd-text:#4D5B4C;            /* body text: the site's link green, ~7:1 on white (the JBD site's 60% green is ~3.5:1, too faint for data) */
+  --jbd-soft-text:#66755F;       /* secondary text, ~4.9:1 on white */
+  --jbd-btn:#212326;             /* primary button */
+  --jbd-outline:#35432F;         /* outline buttons */
+  --jbd-line:#E1E5DE;
+  --jbd-tint:#F5F7F3;
+  --jbd-font:"freight-sans-pro","Source Sans 3","Source Sans Pro","Helvetica Neue",Helvetica,Arial,sans-serif;
+  --jbd-navh:104px;
+
+  /* shared site variables */
+  --bg:#FFFFFF; --ink:var(--jbd-h2); --muted:var(--jbd-soft-text); --line:var(--jbd-line); --soft:var(--jbd-tint);
+  --font:var(--jbd-font);
+  /* globe page variables */
+  --panel:#FFFFFF; --title:var(--jbd-font); --body:var(--jbd-font);
+}
+html,body{background:#FFFFFF;color:var(--jbd-text);font-family:var(--jbd-font);font-size:16px;line-height:1.6}
+h1,h2,h3,h4{font-family:var(--jbd-font);letter-spacing:0;text-transform:none}
+h1{color:var(--jbd-h1);font-weight:600;line-height:1.05}
+h2{color:var(--jbd-h2);font-weight:600;line-height:1.2}
+h3,h4{color:var(--jbd-h3);font-weight:500;line-height:1.35}
+a{color:var(--jbd-text)}
+strong,b{color:var(--jbd-h2);font-weight:600}
+
+/* ---------- header band: site name and navigation, centred, white capitals on deep forest green */
+.nav{position:sticky;top:0;z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;
+  height:var(--jbd-navh);padding:0 20px;background:var(--jbd-header);border:0;font-family:var(--jbd-font);line-height:1}
+.nav .brand{margin:0;color:#FFFFFF;font-size:22px;font-weight:700;letter-spacing:1px;text-transform:uppercase;text-decoration:none}
+.nav a.item{color:#FFFFFF;opacity:.78;font-size:14px;font-weight:600;letter-spacing:1px;text-transform:uppercase;text-decoration:none;padding:0 0 3px;border-bottom:2px solid transparent}
+.nav a.item:hover{opacity:1}
+.nav a.item[aria-current=page]{color:#FFFFFF;opacity:1;border-bottom:2px solid #FFFFFF;padding-bottom:3px}
+.nav .jbd-items{display:flex;gap:30px;flex-wrap:wrap;justify-content:center}
+@media (max-width:760px){:root{--jbd-navh:92px}.nav{gap:9px}.nav .brand{font-size:18px}.nav .jbd-items{gap:16px}.nav a.item{font-size:12.5px}}
+
+/* ---------- footer band */
+.jbd-foot{background:var(--jbd-band);color:#FFFFFF;text-align:center;padding:38px 20px 34px;font-family:var(--jbd-font)}
+.jbd-foot .t{font-size:20px;font-weight:700;letter-spacing:1px;text-transform:uppercase;line-height:1.3}
+.jbd-foot nav{display:flex;gap:22px;justify-content:center;flex-wrap:wrap;margin:14px 0 10px}
+.jbd-foot a{color:#FFFFFF;font-size:13px;font-weight:500;letter-spacing:2px;text-transform:uppercase;text-decoration:none}
+.jbd-foot a:hover{text-decoration:underline;text-underline-offset:4px}
+.jbd-foot .s{font-size:12px;letter-spacing:1px;text-transform:uppercase;opacity:.8}
+.foot{border-top:1px solid var(--jbd-line);color:var(--jbd-soft-text);font-size:13px;letter-spacing:.5px}
+
+/* ---------- buttons: capitals with tracking; pill for actions, square for form controls */
+.btn{border:2px solid var(--jbd-outline);border-radius:999px;background:transparent;color:var(--jbd-outline);
+  padding:11px 26px;font-size:14px;font-weight:700;letter-spacing:1px;text-transform:uppercase}
+.btn:hover{background:var(--jbd-outline);color:#FFFFFF}
+.btn.primary{background:var(--jbd-btn);border-color:var(--jbd-btn);color:#FFFFFF;letter-spacing:2px}
+.btn.primary:hover{background:var(--jbd-header);border-color:var(--jbd-header)}
+.linkbtn{color:var(--jbd-text);font-weight:600;font-size:13px;letter-spacing:1px;text-transform:uppercase;text-decoration:none}
+.linkbtn:hover{text-decoration:underline;text-underline-offset:4px}
+.radios button,.seg button{border:0;background:transparent;color:var(--jbd-soft-text);font-size:12px;font-weight:600;letter-spacing:2px;text-transform:uppercase;padding:7px 13px}
+.radios,.seg{display:inline-flex;border:1px solid var(--jbd-line);border-radius:999px;overflow:hidden}
+.radios button[aria-pressed=true],.seg button[aria-pressed=true]{background:var(--jbd-h2);color:#FFFFFF}
+input[type=search],input[type=number],input[type=text],select{border-radius:0}
+.tag{border-radius:0;background:var(--jbd-tint);color:var(--jbd-soft-text);font-size:11px;letter-spacing:1px;text-transform:uppercase;padding:2px 8px}
+.src{letter-spacing:2px}
+.src.academic{color:#2C6668}.src.industry{color:#81551D}
+
+/* ---------- database page */
+.ex{min-height:calc(100vh - var(--jbd-navh))}
+.side{top:var(--jbd-navh);height:calc(100vh - var(--jbd-navh));border-right:1px solid var(--jbd-line);padding:24px 22px 40px}
+.strip{top:var(--jbd-navh);background:#FFFFFF;border-bottom:1px solid var(--jbd-line);padding:14px 28px}
+.search input{border:1px solid rgba(0,0,0,.12);padding:12px 14px;font-size:15px;color:var(--jbd-h2)}
+.search input:focus{outline:2px solid var(--jbd-h2);outline-offset:0}
+.facet{border-top:1px solid var(--jbd-line);padding:16px 0 10px;margin-top:14px}
+.facet h3{color:var(--jbd-h2);font-size:12px;font-weight:600;letter-spacing:2px}
+.opt{font-size:15px;color:var(--jbd-text)}
+.opt input{accent-color:var(--jbd-h2)}
+.mini h4,.tbl th{color:var(--jbd-soft-text);letter-spacing:2px}
+.stack{border-radius:0}
+.list{padding:10px 28px 70px}
+.card{padding:22px 0;border-bottom:1px solid var(--jbd-line)}
+.card h2{font-size:21px;line-height:1.3;color:var(--jbd-h2)}
+.card .meta{font-size:14px;color:var(--jbd-soft-text)}
+.card p{font-size:16px;line-height:1.6}
+#count{color:var(--jbd-h2);font-size:17px}
+@media (max-width:860px){.side{top:0;height:100vh}.strip{top:0}}
+
+/* ---------- text pages: methods, insights, record */
+.m,.ins,.rec{padding-top:56px}
+.m h1,.ins h1,.rec h1{font-size:clamp(34px,5vw,56px);line-height:1.05;margin-bottom:14px}
+.m h2,.fig h2,.rel h2{font-size:clamp(24px,2.6vw,30px);font-weight:600;color:var(--jbd-h2)}
+.m h2{border-top:1px solid var(--jbd-line);padding-top:28px;margin-top:40px}
+.m p,.m li,.lede,.fig p,.rec .summary{font-size:18px;line-height:1.6;color:var(--jbd-text)}
+.fig{padding:40px 0;border-top:1px solid var(--jbd-line)}
+.cite{background:var(--jbd-tint);border-left:3px solid var(--jbd-h2)}
+.drawer{box-shadow:none;border-left:1px solid var(--jbd-line)}
+dl.facts{font-size:16px}
+.back{text-transform:uppercase;letter-spacing:1px;font-size:12px;font-weight:600;text-decoration:none}
+
+/* ---------- home page (the globe page itself) */
+.home-hero{justify-content:center;gap:48px;padding:34px 28px 30px;background:#FFFFFF;border-bottom:1px solid var(--jbd-line);font-family:var(--jbd-font);text-align:center}
+.home-hero .s{font-size:12px;letter-spacing:2px;text-transform:uppercase;color:var(--jbd-soft-text);line-height:1.4}
+.home-hero .s b{font-size:44px;line-height:1.1;color:var(--jbd-h1);font-weight:600;letter-spacing:0;margin-bottom:4px}
+.home-hero .go{margin-left:0;background:var(--jbd-btn);color:#FFFFFF;border-radius:999px;padding:17px 34px;font-size:15px;font-weight:600;letter-spacing:3px;text-transform:uppercase}
+.home-hero .go:hover{background:var(--jbd-header)}
+.home-deeplink{border-radius:999px;box-shadow:none;border:0;background:var(--jbd-header);color:#FFFFFF;padding:11px 22px;font-family:var(--jbd-font);font-size:13px;font-weight:600;letter-spacing:1px}
+@media (max-width:760px){.home-hero{gap:22px}.home-hero .s b{font-size:30px}}
+
+/* globe page pieces: flat, square, white */
+.wrap{max-width:1360px;padding-top:28px}
+.bgrect,#sea{fill:#FFFFFF}
+.mapcard,.panelwrap > .filters,.panel,.legend{border-radius:0 !important;box-shadow:none !important;background:#FFFFFF}
+.mapcard,.panelwrap > .filters{border:1px solid var(--jbd-line)}
+.mapbar{border-color:var(--jbd-line)}
+.flabel{color:var(--jbd-h2);font-size:12px;letter-spacing:2px}
+.chip{background:#FFFFFF;border-color:var(--jbd-line);font-size:14px;color:var(--jbd-text)}
+.chip .box{border-radius:0;border-color:var(--jbd-h2)}
+.chip input:checked + .box{background:var(--jbd-h2)}
+.luckybtn,.backbtn,.gctl button{border-radius:999px;font-family:var(--jbd-font);font-weight:600;letter-spacing:1px;text-transform:uppercase;font-size:12px;box-shadow:none}
+.luckybtn{background:transparent;border:2px solid var(--jbd-outline);color:var(--jbd-outline)}
+.maphint{color:var(--jbd-soft-text)}
+.panel h2,.panel h3{font-family:var(--jbd-font);color:var(--jbd-h2);letter-spacing:0}
+.panel h2{text-transform:none;font-size:30px;font-weight:600}
+.case{background:transparent;border:0;border-top:1px solid var(--jbd-line);border-radius:0;padding:16px 0 14px;margin:0}
+.case h4{font-size:19px;font-weight:600;color:var(--jbd-h2)}
+.case-summary{color:var(--jbd-text);font-size:15px;line-height:1.6}
+.case-source{border-top:0;padding-top:4px}
+.case-meta,.case-place{color:var(--jbd-soft-text)}
+.side .radios{display:flex;width:100%}
+.side .radios button{flex:1;padding:7px 4px;font-size:11px;letter-spacing:1px;line-height:1.3}

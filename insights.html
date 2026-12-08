@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Insights · Biophilic Design Atlas</title>
+<link rel="stylesheet" href="assets/site.css">
+<style>
+.ins{max-width:1100px;margin:0 auto;padding:24px 28px 60px}
+.ins h1{font-size:32px;margin:0 0 6px;font-weight:600}.lede{color:var(--muted);margin:0 0 8px;max-width:70ch}
+.fig{border-top:1px solid var(--line);padding:26px 0}
+.fig h2{font-size:21px;margin:0 0 4px;font-weight:600}.fig p{margin:0 0 14px;color:var(--muted);max-width:75ch}
+.hit{cursor:pointer}.hit:hover{opacity:.7}
+svg text{font-family:var(--font);fill:var(--ink)}
+.heat{border-collapse:collapse;font-size:13px}.heat th,.heat td{padding:6px 8px;text-align:center;border:1px solid #fff}
+.heat th{font-weight:600;color:var(--muted);font-size:12px}.heat th.r{text-align:left}
+.key{font-size:12px;color:var(--muted)}.key i{display:inline-block;width:10px;height:10px;margin:0 4px 0 12px;vertical-align:-1px}
+.drawer{position:fixed;top:0;right:0;width:min(440px,100%);height:100vh;background:#fff;border-left:1px solid var(--line);box-shadow:-4px 0 18px rgba(0,0,0,.08);z-index:60;overflow:auto;padding:18px 22px;transform:translateX(100%);transition:transform .2s}
+.drawer.open{transform:none}.drawer h3{margin:0 0 4px;font-size:18px}.drawer .x{float:right;background:none;border:0;font-size:22px;cursor:pointer}
+.drawer .it{border-bottom:1px solid var(--line);padding:10px 0;font-size:14px}.drawer .it b{display:block;font-size:15px}
+</style><link rel="stylesheet" href="assets/jbd.css">
+</head><body>
+<main class="ins">
+  <h1>Insights</h1>
+  <p class="lede">Four views of where biophilic design is studied and where it is built. Click any bar or cell to list its records; the full list opens in the database.</p>
+  <section class="fig"><h2>Where research happens, and where projects are built</h2><p>Academic papers and industry projects per country, for the 20 countries with the most records.</p><div id="c1"></div></section>
+  <section class="fig"><h2>Records by continent</h2><p>Industry projects lean towards English-language media; African records come mainly from a targeted search, so counts reflect search effort as well as practice.</p><div id="c2"></div></section>
+  <section class="fig"><h2>Fields across continents</h2><p>Each cell counts records in that field and continent. Empty cells point to directions with no records yet.</p><div id="c3"></div></section>
+  <section class="fig"><h2>Year by year</h2><p>Academic papers by publication year and industry projects by the year first reported.</p><div id="c4"></div></section>
+</main>
+<aside class="drawer" id="dr" aria-live="polite"></aside>
+<script src="assets/data.js"></script><script src="assets/nav.js"></script>
+<script>
+(function(){
+const D=SITE_DATA,R=D.records,L=D.labels,A="#3f8f93",I="#b38a2e";
+const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const contOf={};R.forEach(r=>{if(r.continents.length===1)r.countries.forEach(c=>contOf[c]=contOf[c]||r.continents[0])});
+R.forEach(r=>r._c=r.continents.length?r.continents:[...new Set(r.countries.map(c=>contOf[c]).filter(Boolean))]);
+const by=(f)=>{const m={};R.forEach(r=>[].concat(f(r)).forEach(k=>{if(k==null)return;(m[k]=m[k]||{academic:0,industry:0})[r.src]++}));return m};
+const hit=(sel,label,hash)=>`class="hit" data-sel="${esc(sel)}" data-label="${esc(label)}" data-hash="${esc(hash)}"`;
+// 1 countries
+const bc=by(r=>r.countries),top=Object.keys(bc).sort((a,b)=>(bc[b].academic+bc[b].industry)-(bc[a].academic+bc[a].industry)).slice(0,20);
+const mx=Math.max(...top.map(k=>Math.max(bc[k].academic,bc[k].industry))),W=900,lw=150,bw=(W-lw-60)/2,rh=22;
+let s=`<svg viewBox="0 0 ${W} ${top.length*rh+30}" width="100%"><text x="${lw+bw}" y="12" text-anchor="end" font-size="12" fill="${A}">Academic ←</text><text x="${lw+bw+20}" y="12" font-size="12" fill="${I}">→ Industry</text>`;
+top.forEach((k,i)=>{const y=22+i*rh,a=bc[k].academic/mx*bw,n=bc[k].industry/mx*bw,c=lw+bw+10,nm=L.country[k]||k;
+ s+=`<text x="${lw-8}" y="${y+13}" text-anchor="end" font-size="13">${esc(nm)}</text>
+ <rect ${hit("a:"+k,nm+" · academic","src=academic&ctry="+k)} x="${c-a-6}" y="${y+3}" width="${a}" height="14" fill="${A}"/><text x="${c-a-10}" y="${y+14}" text-anchor="end" font-size="11">${bc[k].academic||""}</text>
+ <rect ${hit("i:"+k,nm+" · industry","src=industry&ctry="+k)} x="${c+4}" y="${y+3}" width="${n}" height="14" fill="${I}"/><text x="${c+n+8}" y="${y+14}" font-size="11">${bc[k].industry||""}</text>`});
+document.getElementById("c1").innerHTML=s+"</svg>";
+// 2 continents
+const bk=by(r=>r._c),cs=Object.keys(bk).sort((a,b)=>(bk[b].academic+bk[b].industry)-(bk[a].academic+bk[a].industry)),m2=Math.max(...cs.map(k=>bk[k].academic+bk[k].industry));
+s=`<svg viewBox="0 0 ${W} ${cs.length*28+10}" width="100%">`;cs.forEach((k,i)=>{const y=i*28,a=bk[k].academic/m2*(W-260),n=bk[k].industry/m2*(W-260);
+ s+=`<text x="190" y="${y+17}" text-anchor="end" font-size="13">${esc(k)}</text><rect ${hit("ca:"+k,k+" · academic","src=academic&cont="+k)} x="200" y="${y+4}" width="${a}" height="18" fill="${A}"/><rect ${hit("ci:"+k,k+" · industry","src=industry&cont="+k)} x="${200+a}" y="${y+4}" width="${n}" height="18" fill="${I}"/><text x="${206+a+n}" y="${y+17}" font-size="12">${bk[k].academic} · ${bk[k].industry}</text>`});
+document.getElementById("c2").innerHTML=s+`</svg><div class="key"><i style="background:${A};margin-left:0"></i>Academic<i style="background:${I}"></i>Industry</div>`;
+// 3 field x continent
+const secs=Object.keys(L.sector).filter(k=>R.some(r=>r.sector===k));let t=`<table class="heat"><tr><th></th>${cs.map(c=>`<th>${esc(c)}</th>`).join("")}</tr>`;
+const cnt=(sec,c)=>R.filter(r=>r.sector===sec&&r._c.includes(c)).length,m3=Math.max(...secs.flatMap(a=>cs.map(c=>cnt(a,c))));
+secs.forEach(a=>{t+=`<tr><th class="r">${esc(L.sector[a])}</th>`+cs.map(c=>{const n=cnt(a,c),o=n?.12+.88*n/m3:0;return `<td ${n?hit("h:"+a+"|"+c,L.sector[a]+" · "+c,"sec="+a+"&cont="+c):""} style="background:rgba(35,66,51,${o});color:${o>.5?"#fff":"inherit"}">${n||"·"}</td>`}).join("")+"</tr>"});
+document.getElementById("c3").innerHTML=`<div style="overflow:auto">${t}</table></div>`;
+// 4 years
+const by4=by(r=>r.year||[]),ys=Object.keys(by4).map(Number).sort(),y0=ys[0],y1=ys[ys.length-1],m4=Math.max(...ys.map(y=>Math.max(by4[y].academic,by4[y].industry))),H=220,px=y=>60+(y-y0)/(y1-y0)*(W-90),py=v=>H-20-v/m4*(H-40);
+s=`<svg viewBox="0 0 ${W} ${H+10}" width="100%"><line x1="60" x2="${W-30}" y1="${H-20}" y2="${H-20}" stroke="#ccc"/>`;
+[["academic",A],["industry",I]].forEach(([k,c])=>{s+=`<polyline fill="none" stroke="${c}" stroke-width="2.5" points="${ys.map(y=>px(y)+","+py(by4[y][k])).join(" ")}"/>`+ys.map(y=>`<circle ${hit("y"+k+y,y+" · "+k,"src="+k+"&y0="+y+"&y1="+y)} cx="${px(y)}" cy="${py(by4[y][k])}" r="5" fill="${c}"><title>${y}: ${by4[y][k]}</title></circle>`).join("")});
+ys.forEach(y=>{if(y%2===0||y===y1)s+=`<text x="${px(y)}" y="${H}" text-anchor="middle" font-size="11">${y}</text>`});
+document.getElementById("c4").innerHTML=s+`</svg><div class="key"><i style="background:${A};margin-left:0"></i>Academic<i style="background:${I}"></i>Industry</div>`;
+// drawer: list the records behind a clicked mark, chart stays visible
+const dr=document.getElementById("dr");
+const pick=sel=>{const [k,v]=[sel.split(":")[0],sel.slice(sel.indexOf(":")+1)];
+ if(k==="a"||k==="i")return R.filter(r=>r.src===(k==="a"?"academic":"industry")&&r.countries.includes(v));
+ if(k==="ca"||k==="ci")return R.filter(r=>r.src===(k==="ca"?"academic":"industry")&&r._c.includes(v));
+ if(k==="h"){const[a,c]=v.split("|");return R.filter(r=>r.sector===a&&r._c.includes(c))}
+ const m=sel.match(/^y(academic|industry)(\d+)$/);return R.filter(r=>r.src===m[1]&&r.year===+m[2])};
+document.addEventListener("click",e=>{const h=e.target.closest(".hit");
+ if(h){const rs=pick(h.dataset.sel);dr.innerHTML=`<button class="x" aria-label="Close">×</button><h3>${esc(h.dataset.label)}</h3><p><a href="explore.html#${h.dataset.hash}">Open these ${rs.length} records in the database →</a></p>`+
+  rs.map(r=>`<div class="it"><span class="src ${r.src}">${r.src}</span><b><a href="record.html?id=${encodeURIComponent(r.id)}">${esc(r.title)}</a></b>${esc([r.city,r.countries.map(c=>L.country[c]||c).join(", "),r.year].filter(Boolean).join(" · "))}${r.links[0]?` · <a href="${esc(r.links[0].url)}" target="_blank" rel="noopener">source ↗</a>`:""}</div>`).join("");dr.classList.add("open");return}
+ if(e.target.closest(".x")||(!e.target.closest(".drawer")&&dr.classList.contains("open")))dr.classList.remove("open")});
+})();
+</script></body></html>
